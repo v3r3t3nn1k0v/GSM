@@ -28,6 +28,9 @@ class Settings(BaseSettings):
 
     reminder_delay_minutes: int = 60
     reminder_max_count: int = 1
+    # Ставить ли напоминания в расписание beat. Выключается у дополнительных
+    # Авито-агентов (worker-avito2/beat-avito2), чтобы напоминания не дублировались
+    reminders_enabled: bool = True
 
     # Авито: официальное Messenger API (пустые значения — интеграция выключена).
     # Ключи выдаются на developers.avito.ru, user_id — номер профиля Авито.

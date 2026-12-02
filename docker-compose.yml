@@ -66,5 +66,35 @@ services:
       redis:
         condition: service_healthy
 
+  # ── Второй Авито-агент ────────────────────────────────────────────────
+  # Общие бот, Postgres и Redis-сервер; свои ключи Авито и своя БД Redis
+  # (REDIS_URL=.../1) — значит своя очередь Celery и свой poll-lock.
+  # .env.avito2 перекрывает значения из .env (см. .env.avito2.example).
+  # Включается профилем: COMPOSE_PROFILES=avito2 в .env
+  # или docker compose --profile avito2 up -d
+  worker-avito2:
+    build: .
+    restart: unless-stopped
+    profiles: ["avito2"]
+    env_file: [.env, .env.avito2]
+    command: celery -A app.reminders.celery_app.celery_app worker --loglevel=info
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  beat-avito2:
+    build: .
+    restart: unless-stopped
+    profiles: ["avito2"]
+    env_file: [.env, .env.avito2]
+    command: celery -A app.reminders.celery_app.celery_app beat --loglevel=info
+    depends_on:
+      redis:
+        condition: service_healthy
+
 volumes:
   pgdata:

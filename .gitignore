@@ -1,4 +1,7 @@
 .env
+.env.*
+!.env.example
+!.env.avito2.example
 __pycache__/
 *.py[cod]
 .venv/
